@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "production-agent-platform"
+version = "0.1.0"
+description = "LangGraph agent platform with hybrid RAG, MCP tools, guardrails, human approval, tracing, and an eval gate. Runs offline with a deterministic fake model."
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{ name = "Nikhil E" }]
+dependencies = [
+    "langgraph>=1,<2",
+    "fastapi>=0.110",
+    "uvicorn>=0.29",
+    "mcp[cli]>=1.0,<2",
+    "pydantic>=2",
+]
+
+[project.scripts]
+production-agent-platform = "production_agent_platform.cli:main"
+production-agent-mcp = "production_agent_platform.mcp_server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
